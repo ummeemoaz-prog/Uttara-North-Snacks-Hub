@@ -1,24 +1,573 @@
 <!doctype html>
 <html lang="bn" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>উত্তরা উত্তর স্ন্যাক্স হাব — সুস্বাদে সুখের সাথে...</title>
-    <meta name="description" content="সুস্বাদে সুখের সাথে... উত্তরায় তাজা ও স্বাস্থ্যসম্মত ফুচকা, চটপটি, ভেলপুরি এবং শাহী হালিমের অনলাইন অর্ডার।" />
-    <meta property="og:title" content="উত্তরা উত্তর স্ন্যাক্স হাব — সুস্বাদে সুখের সাথে..." />
-    <meta property="og:description" content="সুস্বাদে সুখের সাথে... উত্তরায় তাজা ও স্বাস্থ্যসম্মত ফুচকা, চটপটি, ভেলপুরি এবং শাহী হালিমের অনলাইন অর্ডার।" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#FAF8F2] text-[#11241B] antialiased selection:bg-[#0E3A2A] selection:text-[#F5DFA0]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>উত্তরা উত্তর স্ন্যাক্স হাব — সুস্বাদে সুখের সাথে...</title>
+  <meta name="description" content="সুস্বাদে সুখের সাথে... উত্তরায় তাজা ও স্বাস্থ্যসম্মত ফুচকা, চটপটি, ভেলপুরি এবং শাহী হালিমের অনলাইন অর্ডার।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F2;
+      --forest-dark: #0E3A2A;
+      --forest-deep: #09271C;
+      --gold: #E5B94C;
+      --gold-soft: #F5DFA0;
+      --ink: #11241B;
+      --muted: #4A5D54;
+      --border: #DCE4DE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg-cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .serif { font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif; }
 
+    /* Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 58, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(229, 185, 76, 0.22);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-box img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+    }
+    .brand-name { font-size: 19px; font-weight: 700; color: #fff; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #E8EFEA;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .cart-pill {
+      background: var(--gold);
+      color: var(--forest-deep);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest-dark) 65%, #164E39 100%);
+      color: #fff;
+      padding: 46px 18px 56px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .tagline {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.22;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+    .hero p.lead {
+      font-size: 16px;
+      color: #DCE8E2;
+      max-width: 620px;
+      margin-bottom: 18px;
+    }
+    .meta-line {
+      font-size: 14px;
+      color: var(--gold-soft);
+      margin-bottom: 24px;
+    }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--forest-deep);
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid rgba(245, 223, 160, 0.45);
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(229, 185, 76, 0.3);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+    .hero-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .hero-card .cap { font-size: 14px; color: var(--gold-soft); font-weight: 600; }
+
+    /* Sections */
+    .section { padding: 48px 18px; }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      color: var(--forest-dark);
+      margin-bottom: 6px;
+    }
+    .section-head p { color: var(--muted); font-size: 15px; }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .food-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(14, 58, 42, 0.05);
+    }
+    .food-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: #eef2ef;
+    }
+    .food-body { padding: 16px; flex: 1; }
+    .food-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .food-title { font-size: 18px; font-weight: 700; color: var(--forest-dark); }
+    .food-price { font-size: 17px; font-weight: 700; color: #A15C07; white-space: nowrap; }
+    .food-desc { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .qty-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px 16px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 10px; }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #F4F6F5;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--forest-dark);
+    }
+    .qty-val { min-width: 24px; text-align: center; font-weight: 700; font-size: 16px; }
+    .sub-tag { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* Features */
+    .features-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .feat h3 { font-size: 17px; color: var(--forest-dark); margin-bottom: 6px; }
+    .feat p { font-size: 14px; color: var(--muted); }
+
+    /* Order Form */
+    .order-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      background: #FCFDFC;
+    }
+    textarea { margin-bottom: 14px; }
+    .summary-box {
+      background: #F7FAF8;
+      border: 1px solid #DCE6DF;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      border-top: 1px solid #D1DDD5;
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+    .submit-wa {
+      width: 100%;
+      background: var(--forest-dark);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-wa:hover { background: var(--forest-deep); }
+
+    /* Footer */
+    footer {
+      background: var(--forest-deep);
+      color: #DCE8E2;
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 14px;
+    }
+    footer strong { color: var(--gold); }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav-wrap">
+    <div class="nav-inner">
+      <a href="#" class="brand-box">
+        <img src="./brand_logo.png" alt="উত্তরা উত্তর স্ন্যাক্স হাব লোগো" onerror="this.style.display='none'" />
+        <span class="brand-name serif">উত্তরা উত্তর স্ন্যাক্স হাব</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#menu">মেনু ও দাম</a>
+        <a href="#features">বৈশিষ্ট্য</a>
+        <a href="#order-form">অর্ডার ফর্ম</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
+      <a href="#order-form" class="cart-pill" id="nav-order-btn">অর্ডার (০)</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="tagline">সুস্বাদে সুখের সাথে...</div>
+        <h1 class="serif">উত্তরার খাঁটি ফুচকা, চটপটি, ভেলপুরি ও শাহী হালিম</h1>
+        <p class="lead">
+          প্রতিদিন বিকেলে নিজস্ব তাজা মসলা, খাঁটি তেঁতুল ও স্বাস্থ্যসম্মত ফুড-গ্রেড প্যাকেজিংয়ে তৈরি—উত্তরা উত্তর ও সেক্টর ১ থেকে ১৮-তে দ্রুত হোম ডেলিভারি।
+        </p>
+        <div class="meta-line">
+          উত্তরা, ঢাকা • প্রতিদিন বিকাল ৪টা – রাত ১১টা • ক্যাশ অন ডেলিভারি
+        </div>
+        <div class="btn-row">
+          <a href="#menu" class="btn-gold">মেনু দেখুন ও অর্ডার করুন →</a>
+          <a href="#order-form" class="btn-outline">হোয়াটসঅ্যাপে অর্ডার</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="./haleem_special.jpeg" alt="শাহী হালিম ও স্পেশাল স্ন্যাক্স" onerror="this.style.display='none'" />
+        <div class="cap">আলাদা কন্টেইনারে পরিচ্ছন্ন ও স্বাস্থ্যসম্মত প্যাকিং</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="serif">আজকের বিশেষ মেনু</h2>
+        <p>পছন্দের আইটেমের পাশে + বাটন চেপে পরিমাণ নির্ধারণ করুন, এরপর নিচের ফর্ম থেকে হোয়াটসঅ্যাপে অর্ডার পাঠান।</p>
+      </div>
+      <div class="menu-grid" id="menu-container"></div>
+    </div>
+  </section>
+
+  <section id="features" class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="serif">কেন উত্তরা উত্তর স্ন্যাক্স হাব?</h2>
+        <p>রাস্তার খাবারের স্বাদ, কিন্তু ঘরোয়া পরিচ্ছন্নতা ও প্রিমিয়াম প্যাকেজিংয়ে।</p>
+      </div>
+      <div class="features-box">
+        <div class="feat">
+          <h3>আলাদা কম্পার্টমেন্ট প্যাকিং</h3>
+          <p>ফুচকা, মসলা ও তেঁতুল জল আলাদা ক্লিয়ার সিঙ্গেল-ইউজ বক্সে দেওয়া হয় যাতে ফুচকা নরম না হয়।</p>
+        </div>
+        <div class="feat">
+          <h3>তাজা ও ঘরোয়া মসলা</h3>
+          <p>নিজেদের তৈরি ভাজা মসলা ও টাটকা উপকরণে প্রতিটি ব্যাচ তাজা প্রস্তুত করা হয়।</p>
+        </div>
+        <div class="feat">
+          <h3>উত্তরায় দ্রুত ডেলিভারি</h3>
+          <p>উত্তরা উত্তর ও আশেপাশের সেক্টরগুলোতে সময়মতো ডেলিভারি ও স্টল থেকে পিকআপের সুবিধা।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order-form" class="section">
+    <div class="container">
+      <div class="order-panel">
+        <div class="section-head" style="margin-bottom: 16px;">
+          <h2 class="serif">অর্ডার কনফার্ম করুন</h2>
+          <p>তথ্য পূরণ করে বাটনে চাপলে আপনার অর্ডারের বিস্তারিত হোয়াটসঅ্যাপে প্রস্তুত হয়ে যাবে।</p>
+        </div>
+
+        <div class="form-grid">
+          <input type="text" id="cust-name" placeholder="আপনার নাম" />
+          <input type="tel" id="cust-phone" placeholder="মোবাইল নম্বর (যেমন: 017XXXXXXXX)" />
+        </div>
+
+        <div class="form-grid">
+          <select id="delivery-type">
+            <option value="হোম ডেলিভারি (উত্তরা)">হোম ডেলিভারি (উত্তরা)</option>
+            <option value="স্টল থেকে পিকআপ">স্টল থেকে পিকআপ</option>
+          </select>
+          <input type="text" id="cust-sector" placeholder="সেক্টর / রোড / বাড়ি নম্বর" />
+        </div>
+
+        <textarea id="cust-note" rows="2" placeholder="বিশেষ নির্দেশনা (যেমন: কম ঝাল, বাড়তি তেঁতুল জল ইত্যাদি)"></textarea>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>নির্বাচিত আইটেম:</span>
+            <span id="summary-items">কিছু নির্বাচন করা হয়নি</span>
+          </div>
+          <div class="total-row">
+            <span>মোট খাবার মূল্য:</span>
+            <span id="summary-total">৳০</span>
+          </div>
+        </div>
+
+        <button class="submit-wa" onclick="submitOrder()">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <p><strong>উত্তরা উত্তর স্ন্যাক্স হাব</strong> — সুস্বাদে সুখের সাথে...</p>
+      <p style="margin-top: 4px;">উত্তরা, ঢাকা • খোলা: প্রতিদিন বিকাল ৪টা – রাত ১১টা</p>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "8801XXXXXXXXX"; // এখানে আপনার হোয়াটসঅ্যাপ নম্বর দিন (880 দিয়ে শুরু, শূন্য ছাড়া)
+
+    const MENU = [
+      {
+        id: "fuchka",
+        name: "স্পেশাল ফুচকা বক্স",
+        price: 120,
+        desc: "ক্রিস্পি ফুচকা, স্পেশাল মসলা ও তেঁতুল জল আলাদা ক্লিয়ার কন্টেইনারে প্যাক করা।",
+        img: "./haleem_special.jpeg"
+      },
+      {
+        id: "chotpoti",
+        name: "ঢাকাইয়া চটপটি বাটি",
+        price: 100,
+        desc: "সুস্বাদু চটপটি, সাথে ভাজা মসলা, ডিম/চাটনি ও টকের আলাদা প্যাক।",
+        img: "./haleem_special.jpeg"
+      },
+      {
+        id: "bhelpuri",
+        name: "স্পেশাল ভেলপুরি বাটি",
+        price: 90,
+        desc: "মুড়মুড়ে ভেলপুরি, চানাচুর ও ঝাল-টক মসলার দারুণ কম্বিনেশন।",
+        img: "./haleem_special.jpeg"
+      },
+      {
+        id: "haleem",
+        name: "শাহী হালিম বাটি",
+        price: 150,
+        desc: "ঘন ও সুস্বাদু শাহী হালিম, সাথে লেবু, ধনেপাতা ও আদা কুচি।",
+        img: "./haleem_special.jpeg"
+      }
+    ];
+
+    const qty = {};
+    MENU.forEach(m => qty[m.id] = 0);
+
+    function renderCards() {
+      const wrap = document.getElementById("menu-container");
+      wrap.innerHTML = MENU.map(item => `
+        <div class="food-card">
+          <div>
+            <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'" />
+            <div class="food-body">
+              <div class="food-top">
+                <div class="food-title">${item.name}</div>
+                <div class="food-price">৳${item.price}</div>
+              </div>
+              <p class="food-desc">${item.desc}</p>
+            </div>
+          </div>
+          <div class="qty-bar">
+            <span class="sub-tag" id="sub-${item.id}">৳০</span>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+              <span class="qty-val" id="q-${item.id}">0</span>
+              <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      refreshSummary();
+    }
+
+    function updateQty(id, delta) {
+      qty[id] = Math.max(0, qty[id] + delta);
+      const item = MENU.find(m => m.id === id);
+      document.getElementById("q-" + id).textContent = qty[id];
+      document.getElementById("sub-" + id).textContent = "৳" + (qty[id] * item.price);
+      refreshSummary();
+    }
+
+    function refreshSummary() {
+      let totalCount = 0;
+      let totalPrice = 0;
+      const parts = [];
+
+      MENU.forEach(item => {
+        const c = qty[item.id];
+        if (c > 0) {
+          totalCount += c;
+          totalPrice += c * item.price;
+          parts.push(`${item.name} (${c})`);
+        }
+      });
+
+      document.getElementById("nav-order-btn").textContent = `অর্ডার (${totalCount})`;
+      document.getElementById("summary-items").textContent = parts.length ? parts.join(", ") : "কিছু নির্বাচন করা হয়নি";
+      document.getElementById("summary-total").textContent = "৳" + totalPrice;
+      return { totalCount, totalPrice };
+    }
+
+    function submitOrder() {
+      const { totalCount, totalPrice } = refreshSummary();
+      if (totalCount === 0) {
+        alert("অনুগ্রহ করে মেনু থেকে অন্তত একটি আইটেমের পরিমাণ (+) নির্বাচন করুন।");
+        return;
+      }
+
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const deliveryType = document.getElementById("delivery-type").value;
+      const sector = document.getElementById("cust-sector").value.trim();
+      const note = document.getElementById("cust-note").value.trim();
+
+      const lines = [
+        "*উত্তরা উত্তর স্ন্যাক্স হাব — নতুন অর্ডার*",
+        "সুস্বাদে সুখের সাথে...",
+        ""
+      ];
+
+      MENU.forEach(item => {
+        if (qty[item.id] > 0) {
+          lines.push(`• ${item.name} × ${qty[item.id]} = ৳${item.price * qty[item.id]}`);
+        }
+      });
+
+      lines.push("");
+      lines.push(`*মোট খাবার মূল্য:* ৳${totalPrice}`);
+      lines.push(`*ধরন:* ${deliveryType}`);
+      if (name) lines.push(`*নাম:* ${name}`);
+      if (phone) lines.push(`*ফোন:* ${phone}`);
+      if (sector) lines.push(`*ঠিকানা/সেক্টর:* ${sector}`);
+      if (note) lines.push(`*নোট:* ${note}`);
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(waUrl, "_blank");
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
