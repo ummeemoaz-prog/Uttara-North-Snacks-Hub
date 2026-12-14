@@ -1,0 +1,6 @@
+{
+  "name": "উত্তরা উত্তর স্ন্যাক্স হাব",
+  "description": "সুস্বাদে সুখের সাথে... উত্তরায় তাজা ও স্বাস্থ্যসম্মত ফুচকা, চটপটি, ভেলপুরি এবং শাহী হালিমের অনলাইন অর্ডার।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
